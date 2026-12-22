@@ -23,7 +23,7 @@
         }
     ],
     "require": {
-        "craftcms/cms": "^6.0.0-alpha.1",
+        "craftcms/cms": "^6.0.0-beta.5",
         "craftcms/yii2-adapter": "*",
         "php": "^8.2 | ^8.3"
     },
@@ -49,12 +49,7 @@
         "changelogUrl": "https://raw.githubusercontent.com/zaengle/craft-conventions/master/CHANGELOG.md",
         "class": "zaengle\\conventions\\Conventions",
         "hasCpSettings": false,
-        "hasCpSection": false,
-        "laravel": {
-            "providers": [
-                "zaengle\\conventions\\Conventions"
-            ]
-        }
+        "hasCpSection": false
     },
     "config": {
         "sort-packages": true,

@@ -12,7 +12,7 @@ Custom resolvers might be used for:
 
 Custom resolvers must implement `zaengle\conventions\resolvers\ResolverInterface`. You also can optionally extend `zaengle\conventions\resolvers\DefaultResolver`.
 
-Resolvers can optionally receive a `settings` array when constructed. You can define settings statically in a `resolver` config in your `config/conventions.php` file.
+Resolvers can optionally receive a `settings` array when constructed. You can define settings statically in a `resolver` config in your `config/craft/conventions.php` file.
 
 The core of the interface is `::resolve(string|array $paths): ?string`, which will receive either a string path or an array of string paths to a Pattern (forward slash separated by convention, but could be any string if you are feeling creative) and must return either a path to a Twig template in a registered Craft template root, or null if no template can be found.
 

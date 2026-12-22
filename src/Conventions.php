@@ -14,6 +14,7 @@ use Craft;
 use CraftCms\Cms\Plugin\Plugin;
 use craft\console\Application as ConsoleApplication;
 use craft\web\twig\variables\CraftVariable;
+use Illuminate\Support\Facades\File;
 
 use yii\base\Event;
 use yii\log\FileTarget;
@@ -100,20 +101,9 @@ class Conventions extends Plugin
     /**
      * @inheritdoc
      */
-    public function bootPlugin(): void
+    public function boot(): void
     {
         self::$plugin = $this;
-
-        // $handle can be uninitialised here depending on boot order; ensure it.
-        if (!isset($this->handle)) {
-            $this->handle = 'conventions';
-        }
-
-        // The booted provider instance doesn't receive Craft's config-merged settings; load them.
-        $fileConfig = config('craft.conventions', []);
-        if (!empty($fileConfig)) {
-            $this->setSettings($fileConfig);
-        }
 
         $this->pattern = new PatternService();
         $this->patternTypes = new PatternTypeService();
@@ -182,7 +172,7 @@ class Conventions extends Plugin
     /**
      * @inheritdoc
      */
-    protected function createSettingsModel(): Settings
+    protected static function createSettings(): Settings
     {
         return new Settings();
     }
@@ -193,9 +183,10 @@ class Conventions extends Plugin
     protected function afterInstall(): void
     {
         $configSource = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'config.example.php';
-        $configTarget = Craft::$app->getConfig()->configDir . DIRECTORY_SEPARATOR . 'conventions.php';
+        $configTarget = config_path('craft/conventions.php');
 
         if (!file_exists($configTarget)) {
+            File::ensureDirectoryExists(dirname($configTarget));
             copy($configSource, $configTarget);
         }
     }

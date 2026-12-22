@@ -75,7 +75,7 @@ Templates
 Given the following minimal config:
 
 ```php
-// config/conventions.php
+// config/craft/conventions.php
 return [
   'patterns' => [
     'component' => '_components',
