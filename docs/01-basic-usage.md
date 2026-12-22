@@ -4,7 +4,7 @@ The easiest way to get up and running with Conventions is to use the shorthand s
 
 
 ```php
-// config/conventions.php
+// config/craft/conventions.php
 return [
     'patterns' => [
         'partial' => '_partials',
@@ -59,7 +59,7 @@ If no fallback template is found, Conventions won't render anything in the case 
 You can change the fallback template path for all `PatternType`s via the `defaults.resolver.settings.fallbackTemplate` settings:
 
 ```php
-// config/conventions.php
+// config/craft/conventions.php
 return [
   ...
       'defaults' => [
@@ -76,7 +76,7 @@ return [
 To use a custom fallback for a single PatternType, you can use the [advanced / expanded config syntax](./02-advanced-config.md) to override the resolver settings:
 
 ```php
-// config/conventions.php
+// config/craft/conventions.php
 return [
     'patterns' => [
         'partial' => '_partials',

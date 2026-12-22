@@ -8,7 +8,7 @@ Though Conventions works “out of the box” for most users via the shorthand c
 When using the default shorthand config, the `patterns` array is expanded like this:
 
 ```php
-// config/conventions.php
+// config/craft/conventions.php
 return [
     'patterns' => [
         // this shorthand
@@ -40,7 +40,7 @@ By using the expanded syntax directly you can do things like:
 1. Override resolver settings
 
 ```php
-// config/conventions.php
+// config/craft/conventions.php
 return [
     'patterns' => [
         // component() will resolve in templates/_components/
@@ -61,7 +61,7 @@ return [
 ## 2. Configure a `PatternType` to `ensure` / `require` / `reject` particular context
 
 ```php
-// config/conventions.php
+// config/craft/conventions.php
 return [
     'patterns' => [
         // this shorthand

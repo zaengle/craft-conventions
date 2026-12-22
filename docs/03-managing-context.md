@@ -26,7 +26,7 @@ Three rule types are available:
 
 ## How to define context rules
 
-Rules are defined in `config/conventions.php` inside of the `params` key of either your `defaults` declaration (for global context rules) or within your `PatternType` definitions:
+Rules are defined in `config/craft/conventions.php` inside of the `params` key of either your `defaults` declaration (for global context rules) or within your `PatternType` definitions:
 
 
 ```php
