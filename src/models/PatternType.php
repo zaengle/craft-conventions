@@ -33,7 +33,7 @@ class PatternType extends Model
     // Public Properties
     // =========================================================================
     public string $handle;
-    public array $params;
+    public array $params = [];
     public array $resolver;
     public ?bool $outputComments;
 
